@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>jspractice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <img id="timeIcon" class="time-icon" src="images/sun.png" alt="Sun/Moon Icon">
+
+    <p id="quoteText">"Sometimes the toughest thing you can do is keep going."</p>
+    <p id="quoteCredit" class="credit">– High Plains Wisdom</p>
+
+    <button onclick="newQuote()">Generate New Quote</button>
+</div>
+
+<script>
+// QUOTE LIST
+const quotes = [
+{ text:"Courage is being scared to death… and saddling up anyway.", credit: "John Wayne" },
+{ text:"A cowboy is a man with guts and a horse.", credit: "William James" },
+{ text:"Never miss a good chance to shut up.", credit: "Will Rogers" },
+{ text:"Always drink upstream from the herd.", credit: "Will Rogers" },
+{ text: "Respect the land, or you'll learn the hard way that it's in charge.", credit: "Ranch Saying" },
+{ text: "Out here, the wind doesn't break you—it teaches you to bend.", credit: "Sandhills Wisdom" },
+{ text: "You don't conquer the Sandhills. You learn to work with them.", credit: "Nebraska Saying" },
+{ text: "A good horse and an open horizon—hard to beat.", credit: "Cowboy Proverb" },
+{ text: "Sunsets are proof that even the wildest days can end beautifully.", credit: "Western Quote" },
+{ text: "Silence in the Sandhills is louder than most cities.", credit: "High Plains Saying" },
+{ text: "You can’t rush cattle or life—both will turn on you.", credit: "Old Rancher" },
+{ text: "In the Sandhills, even the fences tell stories.", credit: "Nebraska Rancher" },
+{ text: "A cowboy is a poet with dust in his teeth.", credit: "Western Humor" },
+{ text: "If you want to know strength, watch the grass stand against the wind.", credit: "Prairie Proverb" },
+{ text: "The Sandhills aren’t empty. They’re just honest.", credit: "Local Saying" },
+{ text: "Life’s simpler where the horizon is wide.", credit: "Western Quote" },
+{ text: "Every sunrise is a chance to start fresh. Every sunset is a quiet reminder that you made it.", credit: "Ranch Saying" },
+{ text: "Never blame a horse for being faster than you’re ready for.", credit: "Cowboy Advice" },
+{ text: "Storms don’t scare Sandhills folks. We've seen worse and lived through it.", credit: "Nebraska Saying" },
+{ text: "A cowboy’s handshake is worth more than a contract.", credit: "Old West Wisdom" },
+{ text: "You learn real quick out here—fix it yourself or it won’t get fixed.", credit: "Sandhills Truth" },
+{ text: "The prairie teaches patience—everything takes its own time.", credit: "Prairie Proverb" },
+{ text: "Dry days teach gratitude. Wet days teach humility.", credit: "Rancher's Reflection" },
+{ text: "The Sandhills will test you before they trust you.", credit: "Local Saying" },
+{ text: "Some folks look at this land and see nothing. We see home.", credit: "Nebraska Native" },
+{ text: "Cattle don’t care how tired you are. They don’t wait for anyone.", credit: "Ranch Life" },
+{ text: "If you listen close, the Sandhills whisper more than most people speak.", credit: "Sandhills Poetry" },
+{ text: "Work until the job’s done, not until you're tired.", credit: "Ranch Rule" },
+{ text: "The West doesn’t forgive arrogance. It rewards respect.", credit: "Western Philosophy" },
+{ text: "Don’t follow the trail if you weren’t invited on it.", credit: "Cowboy Saying" },
+{ text: "Sometimes the toughest thing you can do is keep going.", credit: "High Plains Wisdom" },
+{ text: "You can’t be stubborn and expect the land to bend around you.", credit: "Sandhills Truth" },
+{ text: "The wind carries more secrets here than people ever will.", credit: "Prairie Reflection" },
+{ text: "A cowboy’s silence often says more than his words.", credit: "Western Quote" },
+{ text: "Dust in your boots builds character. Or at least that’s what we tell the kids.", credit: "Cowboy Humor" },
+{ text: "Every acre has a story—some folks just never learned to read it.", credit: "Local Rancher" },
+{ text: "There's no place to hide from yourself on the open plains.", credit: "Western Wisdom" },
+{ text: "Hard days make strong people. Strong people keep small towns alive.", credit: "Small Town Saying" },
+{ text: "If the Sandhills taught me anything, it's that quiet doesn't mean empty.", credit: "Nebraska Wisdom" },
+{ text: "When the wind stops, the prairie listens.", credit: "Prairie Saying" },
+{ text: "Good fences make good neighbors, but good cowboys fix both.", credit: "Ranch Humor" },
+{ text: "A saddle is the best seat in the house.", credit: "Cowboy Truth" },
+{ text: "The West is where you find out who you are.", credit: "Western Reflection" },
+{ text: "Miles of grass and sky will clear any mind.", credit: "Sandhills Thought" },
+{ text: "A cowboy is always early—sunrise doesn’t wait.", credit: "Ranch Rule" },
+{ text: "The prairie doesn’t shout. It teaches quietly.", credit: "High Plains Saying" },
+{ text: "Sometimes all a man needs is a horse, a trail, and a purpose.", credit: "Western Quote" },
+{ text: "The Sandhills are stitched together with wire, sweat, and grit.", credit: "Nebraska Rancher" },
+{ text: "If you want honesty, ask a ranch kid.", credit: "Ranch Life" },
+{ text: "Nothing grows without roots, and no cowboy lasts without humility.", credit: "Western Wisdom" },
+{ text: "Quiet roads lead to honest thoughts.", credit: "Sandhills Reflection" },
+{ text: "A slow horse teaches patience a fast one teaches fear.", credit: "Cowboy Proverb" },
+{ text: "Every windmill is a reminder that life out here takes work.", credit: "Nebraska Saying" },
+{ text: "Sunrises come free, but you have to earn the view.", credit: "Ranch Philosophy" },
+{ text: "Out here, a good dog is worth more than gold.", credit: "Ranch Truth" },
+{ text: "Even the grass here has more backbone than some people.", credit: "Sandhills Humor" },
+{ text: "Life is better with dust on your boots.", credit: "Cowboy Saying" },
+{ text: "The West wasn’t won by chance. It was won by people who refused to quit.", credit: "Western History" },
+{ text: "A cowboy’s scars tell better stories than his words.", credit: "Old West Quote" }
+];
+
+// Generate new quote
+function newQuote() {
+    const pick = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById("quoteText").textContent = `"${pick.text}"`;
+    document.getElementById("quoteCredit").textContent = `– ${pick.credit}`;
+}
+
+// DAY/NIGHT THEME SWITCH
+function updateTheme() {
+    const hour = new Date().getHours();
+    const body = document.body;
+    const icon = document.getElementById("timeIcon");
+
+    if (hour >= 6 && hour < 18) {
+        // DAYTIME
+        body.classList.remove("night-mode");
+        icon.src = "images/sun.png";
+    } else {
+        // NIGHTTIME
+        body.classList.add("night-mode");
+        icon.src = "images/moon.png";
+    }
+}
+
+updateTheme();
+</script>
+
+</body>
+</html>

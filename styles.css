@@ -1,0 +1,86 @@
+/* Base Styling */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ead7b0;
+    font-family: "Georgia", serif;
+    color: #4b2e14;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* NIGHT MODE */
+body.night-mode {
+    background-color: #0b0f1a;
+    color: #ffffff;
+}
+
+body.night-mode button {
+    background-color: #c2a579;
+    color: #000;
+}
+
+body.night-mode button:hover {
+    background-color: #a48961;
+}
+
+/* Main Block */
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 700px;
+    width: 100%;
+}
+
+/* Sun / Moon */
+.time-icon {
+    width: 130px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* Quote text */
+#quoteText {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Credit */
+.credit {
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+/* Button */
+button {
+    background-color: #4b2e14;
+    color: #ffffff;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+button:hover {
+    background-color: #2e1c0c;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .time-icon { width: 110px; }
+    #quoteText { font-size: 20px; }
+}
+
+@media (max-width: 600px) {
+    .time-icon { width: 90px; }
+    #quoteText { font-size: 18px; }
+    .credit { font-size: 14px; }
+    button { padding: 9px 18px; font-size: 15px; }
+}
